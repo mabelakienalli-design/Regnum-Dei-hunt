@@ -234,7 +234,9 @@ const verifyPayment = async (req, res) => {
         return res.status(200).json({
             message: 'Payment verified successfully',
             paymentStatus: 'paid',
-            ticketReady: result.ticketReady
+            ticketReady: result.ticketReady,
+            emailSent: result.emailSent,
+            ...(result.emailError ? { emailError: result.emailError } : {})
         });
 
     } catch (error) {
