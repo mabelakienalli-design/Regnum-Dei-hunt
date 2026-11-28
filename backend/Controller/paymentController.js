@@ -60,10 +60,10 @@ const initializePayment = async (req, res) => {
 
         // REGNUM DEI HUNT 2026 pricing:
         // Registration fee: NGN 1,500
-        // Processing surcharge: NGN 15
-        // Total charged through Paystack: NGN 1,515
+        // Processing surcharge: NGN 50
+        // Total charged through Paystack: NGN 1,550
         // Keep this total in sync with completePayment.js and the registration page.
-        const amount = 1515 * 100;
+        const amount = 1550 * 100;
 
         // Send payment request to Paystack
         const response = await axios.post(
