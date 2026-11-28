@@ -8,7 +8,9 @@ const completePayment = async (transaction) => {
         throw new Error('Payment was not successful');
     }
 
-    const expectedAmount = Number(process.env.REGISTRATION_FEE) * 100;
+    // Must match the amount initialized in paymentController.js:
+    // NGN 1,500 registration + NGN 15 processing surcharge.
+    const expectedAmount = 1515 * 100;
 
     if (
         !Number.isFinite(expectedAmount) ||
