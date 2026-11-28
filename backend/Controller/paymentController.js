@@ -58,9 +58,12 @@ const initializePayment = async (req, res) => {
             });
         }
 
-        // Convert registration fee from naira to kobo
-        const amount =
-            Number(process.env.REGISTRATION_FEE) * 100;
+        // REGNUM DEI HUNT 2026 pricing:
+        // Registration fee: NGN 1,500
+        // Processing surcharge: NGN 15
+        // Total charged through Paystack: NGN 1,515
+        // Keep this total in sync with completePayment.js and the registration page.
+        const amount = 1515 * 100;
 
         // Send payment request to Paystack
         const response = await axios.post(
