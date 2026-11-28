@@ -784,6 +784,7 @@ const sendEmailVerificationCode = async (to, code) => {
     from: process.env.EMAIL_USER,
     to,
     subject: "Verify Your Email — REGNUM DEI",
+    text: `Your REGNUM DEI email verification code is ${code}. It expires in 10 minutes. If you did not request this code, ignore this email.`,
     html: `
             <div style="font-family: Arial, sans-serif; padding: 20px;">
                 <h2>REGNUM DEI Email Verification</h2>
@@ -797,7 +798,42 @@ const sendEmailVerificationCode = async (to, code) => {
         `,
   };
 
-  await transporter.sendMail(mailOptions);
+  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+    throw new Error("Gmail email credentials are missing from the environment.");
+  }
+
+  const info = await transporter.sendMail(mailOptions);
+
+  const acceptedRecipients = Array.isArray(info.accepted)
+    ? info.accepted.map((recipient) =>
+        typeof recipient === "string" ? recipient : recipient.address
+      )
+    : [];
+
+  const rejectedRecipients = Array.isArray(info.rejected)
+    ? info.rejected.map((recipient) =>
+        typeof recipient === "string" ? recipient : recipient.address
+      )
+    : [];
+
+  console.log("REGNUM DEI verification email SMTP result:", {
+    messageId: info.messageId,
+    response: info.response,
+    accepted: acceptedRecipients,
+    rejected: rejectedRecipients,
+  });
+
+  if (
+    !acceptedRecipients.some(
+      (recipient) => recipient?.toLowerCase() === to.toLowerCase()
+    )
+  ) {
+    throw new Error(
+      `Gmail did not accept the verification email for ${to}. Rejected: ${rejectedRecipients.join(", ") || "recipient not accepted"}`
+    );
+  }
+
+  return info;
 };
 
 module.exports = {
