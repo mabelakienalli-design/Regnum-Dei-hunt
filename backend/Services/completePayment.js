@@ -9,8 +9,8 @@ const completePayment = async (transaction) => {
     }
 
     // Must match the amount initialized in paymentController.js:
-    // NGN 1,500 registration + NGN 15 processing surcharge.
-    const expectedAmount = 1515 * 100;
+    // NGN 1,500 registration + NGN 50 processing surcharge.
+    const expectedAmount = 1550 * 100;
 
     if (
         !Number.isFinite(expectedAmount) ||
